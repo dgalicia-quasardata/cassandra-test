@@ -1,0 +1,9 @@
+{
+    "servers": [
+        {
+            "docker_container": "cassandra1",
+            "advertise_address": "127.0.1.1",
+            "base_dir": "./database1"
+        }
+    ]
+}

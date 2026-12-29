@@ -40,5 +40,7 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
+  // vendor/ holds the patched driver cloned by setup-patched-driver.sh
+  "exclude": ["node_modules", "vendor"]
 }

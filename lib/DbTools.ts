@@ -10,12 +10,15 @@ const execFileAsync = promisify(execFile);
 const DEFAULT_IMAGE = "arm64v8/cassandra:5.0";
 const DEFAULT_MAX_HEAP_SIZE = "2G";
 const NETWORK = "cassandra-net";
-const CQL_PORT = 9042;
+/** Port on which every server accepts CQL connections, at its advertise_address. */
+export const CQL_PORT = 9042;
 const READY_TIMEOUT_MS = 180000;
 const READY_POLL_MS = 3000;
 const CQLSH_TIMEOUT_MS = 30000;
 // Time Cassandra gets to shut down cleanly before Docker kills it (Docker's default is 10).
 const STOP_GRACE_SECONDS = 60;
+
+export type DockerImage = "arm64v8/cassandra:5.0"|string
 
 export interface ServerConfig {
   docker_container: string;
@@ -23,12 +26,13 @@ export interface ServerConfig {
   advertise_address: string;
   base_dir: string;
   /** Defaults to arm64v8/cassandra:5.0. Only used when the container is created. */
-  image?: string;
+  image?: DockerImage;
   /** Defaults to 2G. Only used when the container is created. */
   max_heap_size?: string;
 }
 
 export interface Config {
+  docker_image: DockerImage
   servers: ServerConfig[];
 }
 
@@ -51,6 +55,7 @@ export function loadConfig(dir: string): ServerConfig[] {
   return config.servers.map((server) => ({
     ...server,
     base_dir: resolve(dir, expandHome(server.base_dir)),
+    image: config.docker_image || DEFAULT_IMAGE
   }));
 }
 
@@ -89,7 +94,12 @@ async function ensureNetwork(): Promise<void> {
 }
 
 async function createContainer(server: ServerConfig, seed: ServerConfig): Promise<void> {
-  const image = server.image ?? DEFAULT_IMAGE;
+  const image = server.image
+
+  if (!image) {
+    throw new Error('The server.image must be provided.')
+  }
+
   const { uid, gid } = userInfo();
 
   console.log(`Downloading ${image}`);
@@ -141,6 +151,14 @@ async function waitUntilReady(server: ServerConfig): Promise<void> {
 /** Returns true if the server's container is running, even if Cassandra is not ready for queries yet. */
 export async function isRunning(server: ServerConfig): Promise<boolean> {
   return (await inspectContainer(server.docker_container))?.running ?? false;
+}
+
+/** Returns the image and Cassandra version of a running server. Throws if its container is not running. */
+export async function getVersion(server: ServerConfig): Promise<string> {
+  const name = server.docker_container;
+  const image = (await docker(["container", "inspect", "--format", "{{.Config.Image}} ({{.Image}})", name])).trim();
+  const version = (await docker(["exec", name, "cassandra", "-v"])).trim();
+  return "Cassandra " + version + ", image " + image;
 }
 
 /**

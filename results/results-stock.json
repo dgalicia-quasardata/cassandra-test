@@ -1,0 +1,128 @@
+{
+  "variant": "stock",
+  "driver": {
+    "variant": "stock",
+    "dir": "/home/user1/VSCodeProjects/cassandra-test/node_modules/cassandra-driver",
+    "version": "4.10.0",
+    "gitDescribe": null,
+    "gitCommits": []
+  },
+  "startedAt": "2026-12-28T23:28:18.580Z",
+  "durationS": 264.9,
+  "status": "6 of 9 issues REPRODUCED",
+  "exitCode": 1,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)",
+      "hit": true
+    },
+    {
+      "name": "client.shutdown() leaves sockets/pools of replaced Hosts open",
+      "hit": true
+    },
+    {
+      "name": "ControlConnection health listeners registered more than once",
+      "hit": true
+    },
+    {
+      "name": "ControlConnection connection event handlers (topology/status/schema) registered more than once",
+      "hit": true
+    },
+    {
+      "name": "More than one concurrent ControlConnection reconnect loop",
+      "hit": true
+    },
+    {
+      "name": "ControlConnection._refresh() rejected (error discarded or unhandled)",
+      "hit": false
+    },
+    {
+      "name": "Client did not recover within 120 s after Cassandra restarted",
+      "hit": false
+    },
+    {
+      "name": "ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature)",
+      "hit": false
+    },
+    {
+      "name": "Process does not exit by itself after client.shutdown() (still alive after 10 s)",
+      "hit": true
+    }
+  ],
+  "notes": [],
+  "fallbackRecoveries": 5,
+  "stillAlive": true,
+  "cycles": [
+    {
+      "cycle": 1,
+      "reconnectLoops": 0.9,
+      "fallbackAttempts": 15,
+      "fallbackRecoveries": 1,
+      "hostReplaced": true,
+      "socketCloseListeners": 3,
+      "downListeners": 3,
+      "eventListeners": 2,
+      "aliveOrphans": 1,
+      "sockets": 2,
+      "logLine": 235,
+      "queriesRecovered": true,
+      "recoveryMs": 8012,
+      "downLogLine": 168,
+      "controlConnectionLost": false
+    },
+    {
+      "cycle": 2,
+      "reconnectLoops": 1.9,
+      "fallbackAttempts": 29,
+      "fallbackRecoveries": 1,
+      "hostReplaced": true,
+      "socketCloseListeners": 4,
+      "downListeners": 4,
+      "eventListeners": 3,
+      "aliveOrphans": 2,
+      "sockets": 3,
+      "logLine": 644,
+      "queriesRecovered": true,
+      "recoveryMs": 11,
+      "downLogLine": 536,
+      "controlConnectionLost": false
+    },
+    {
+      "cycle": 3,
+      "reconnectLoops": 2.8,
+      "fallbackAttempts": 45,
+      "fallbackRecoveries": 3,
+      "hostReplaced": true,
+      "socketCloseListeners": 9,
+      "downListeners": 7,
+      "eventListeners": 6,
+      "aliveOrphans": 3,
+      "sockets": 6,
+      "logLine": 1268,
+      "queriesRecovered": true,
+      "recoveryMs": 9010,
+      "downLogLine": 1091,
+      "controlConnectionLost": false
+    }
+  ],
+  "baseline": {
+    "socketCloseListeners": 2,
+    "downListeners": 2,
+    "eventListeners": 1,
+    "aliveOrphans": 0,
+    "sockets": 1,
+    "logLine": 13
+  },
+  "after": {
+    "socketCloseListeners": 9,
+    "downListeners": 7,
+    "eventListeners": 6,
+    "aliveOrphans": 3,
+    "sockets": 5,
+    "logLine": 1281
+  },
+  "refreshErrors": [],
+  "resultsFile": "results-stock.md",
+  "logFile": "results-stock.console-output.log"
+}

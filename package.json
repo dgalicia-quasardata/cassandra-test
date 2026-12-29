@@ -16,12 +16,15 @@
     "lib": "lib"
   },
   "scripts": {
-    "start-db": "tsx start-db.ts",
-    "stop-db": "tsx stop-db.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "db:start": "tsx start-db.ts",
+    "db:stop": "tsx stop-db.ts",
+    "setup-patched-driver": "bash setup-patched-driver.sh --force",
+    "test:stock": "DRIVER=stock tsx test.ts",
+    "test:patched": "DRIVER=patched tsx test.ts"
   },
   "dependencies": {
     "@types/node": "^26.6.12",
+    "cassandra-driver": "^4.10.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }

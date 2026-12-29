@@ -29,8 +29,8 @@ index fd70752..de028ce 100644
      this.host.pool.addExistingConnection(this.connection);
  
 +    if (!this.host.isUp()) {
-+      // A reused Host is still DOWN. Its pool won't open another connection when the one added above already fills it,
-+      // so handle the added connection as a newly opened one: re-prepare the queries and mark the Host as UP.
++      // A reused Host can still be DOWN. The call to addExistingConnection() earlier doesn't emit 'open', and if the pool is now full, the pool won't
++      // open another connection that would. Call the 'open' handler directly to re-prepare the queries and mark the Host as UP.
 +      promiseUtils.toBackground(this.host._onNewConnectionOpen());
 +    }
 +

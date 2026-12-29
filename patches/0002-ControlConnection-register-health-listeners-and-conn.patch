@@ -86,7 +86,7 @@ index de028ce..fbcb516 100644
      // Reset host and connection
      this.host = null;
      this.connection = null;
-+    let initialized;
++    let initialized; // control connection initialized from contact points
  
      try {
        if (!hostIterator) {
@@ -106,7 +106,7 @@ index de028ce..fbcb516 100644
 +    if (initialized) {
 +      // Hosts, connection events and health listeners are already set up: doing it again would register the
 +      // health listeners and the connection event handlers twice
-+      this._reconnectionSchedule = this._reconnectionPolicy.newSchedule();
++      this._reconnectionSchedule = this._reconnectionPolicy.newSchedule(); // reset the backoff after a successful reconnection
 +      this.emit('newConnection', null, this.connection, this.host);
 +      this.log('info', 'ControlConnection connected to ' + this.connection.endpointFriendlyName + ' and up to date');
 +      return;

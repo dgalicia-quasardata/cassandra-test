@@ -175,7 +175,7 @@ const num = (v: number | null) => v === null ? '-' : String(v)
 const yesNo = (b: boolean) => b ? 'yes' : 'no'
 const logRef = path.relative(path.dirname(RESULTS_FILE), LOG_FILE).split(path.sep).join('/')
 const logLink = (line?: number) => line ? '[L' + line + '](' + logRef + '#L' + line + ')' : '-'
-const STILL_ALIVE_CHECK = 'Process does not exit by itself after client.shutdown() (still alive after 10 s)'
+const STILL_ALIVE_CHECK = 'A, F: Process does not exit by itself after client.shutdown() (still alive after 10 s)'
 
 function statusOf(exitCode?: number) {
   const r = report
@@ -189,7 +189,7 @@ function statusOf(exitCode?: number) {
     if (fallbackRecoveries === 0) return 'inconclusive: no recovery went through the fallback path' + pending
     return 'fix holds: no issue reproduced in ' + fallbackRecoveries + ' fallback recoveries' + pending
   }
-  if (hits > 0) return of + ' issues REPRODUCED'
+  if (hits > 0) return of + ' Issues Reproduced'
   if (fallbackRecoveries === 0) return 'no issue reproduced (inconclusive: no recovery went through the fallback path)'
   return 'no issue reproduced' + pending
 }
@@ -204,14 +204,14 @@ function writeResults(exitCode?: number) {
     '- Started: ' + new Date(t0).toISOString(),
     '- Duration: ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s',
     '- Status: **' + status + '**',
-    '- Full log: [' + logRef + '](' + logRef + ') (`Lnnn` links below point to lines in this log)', ''
+    '- Full log: [' + logRef + '](' + logRef + ')', ''
   ]
 
   if (r.fatal) out.push('## Fatal error', '', 'See ' + logLink(r.fatalLogLine) + '.', '', '```', r.fatal, '```', '')
 
   if (r.checks.length) {
     out.push('## Checks', '', '| Result | Check |', '| --- | --- |')
-    for (const c of r.checks) out.push('| ' + (c.hit ? '**REPRODUCED**' : 'not seen') + ' | ' + md(c.name) + ' |')
+    for (const c of r.checks) out.push('| ' + (c.hit ? '**Reproduced**' : 'not seen') + ' | ' + md(c.name) + ' |')
     out.push('')
   }
   for (const note of r.notes) out.push('> ' + note, '')
@@ -575,24 +575,26 @@ async function main() {
   const baseEvents = baseline.eventListeners ?? 0
   const stillAliveCheck: Check = { name: STILL_ALIVE_CHECK, hit: false }
   const checks: Check[] = [
-    { name: 'Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)',
+    // The prefix is the defect code from ISSUE.md. A check without a prefix is not tied to one defect.
+    { name: 'A: Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)',
       hit: results.some(r => r.aliveOrphans > 0) },
-    { name: 'client.shutdown() leaves sockets/pools of replaced Hosts open',
+    { name: 'A: client.shutdown() leaves sockets/pools of replaced Hosts open',
       hit: after.sockets > 0 || after.aliveOrphans > 0 },
-    { name: 'ControlConnection health listeners registered more than once',
+    { name: 'B: ControlConnection health listeners registered more than once',
       hit: results.some(r => (r.socketCloseListeners ?? 0) > baseSocketClose || (r.downListeners ?? 0) > baseDown) },
-    { name: 'ControlConnection connection event handlers (topology/status/schema) registered more than once',
+    { name: 'B2: ControlConnection connection event handlers (topology/status/schema) registered more than once',
       hit: results.some(r => (r.eventListeners ?? 0) > baseEvents) },
-    { name: 'More than one concurrent ControlConnection reconnect loop', hit: results.some(r => r.reconnectLoops >= 1.5) },
-    { name: 'ControlConnection._refresh() rejected (error discarded or unhandled)', hit: refreshErrors.length > 0 },
+    { name: 'B: More than one concurrent ControlConnection reconnect loop',
+      hit: results.some(r => r.reconnectLoops >= 1.5) },
+    { name: 'C: ControlConnection._refresh() rejected (error discarded or unhandled)', hit: refreshErrors.length > 0 },
     { name: 'Client did not recover within 120 s after Cassandra restarted', hit: results.some(r => !r.queriesRecovered) },
-    { name: 'ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature)',
+    { name: 'C: ControlConnection has no connection and no reconnect scheduled after recovery',
       hit: results.some(r => r.controlConnectionLost) },
     // Decided when the process exits: set below if it is still alive 10 s after client.shutdown()
     stillAliveCheck
   ]
   report.checks = checks
-  for (const c of checks.slice(0, -1)) console.log((c.hit ? 'REPRODUCED  ' : 'not seen    ') + c.name)
+  for (const c of checks.slice(0, -1)) console.log((c.hit ? 'Reproduced  ' : 'not seen    ') + c.name)
   const inconclusive = fallbackRecoveries === 0 && !checks.some(c => c.hit)
   if (fallbackRecoveries === 0) {
     const note = 'NOTE: no recovery went through the all-hosts-down fallback (_initializeConnection); ' +
@@ -613,7 +615,7 @@ async function main() {
     report.stillAliveLogLine = logLineNo
     stillAliveCheck.hit = true
     log('!! process still alive 10 s after client.shutdown(); active resources: ' + report.stillAliveResources)
-    console.log('REPRODUCED  ' + STILL_ALIVE_CHECK)
+    console.log('Reproduced  ' + STILL_ALIVE_CHECK)
 
     process.exit(1)
   }, 10000).unref()

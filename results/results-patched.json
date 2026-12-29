@@ -13,34 +13,34 @@
       "e2f567d ControlConnection: reuse the existing Host when reconnecting through _initializeConnection"
     ]
   },
-  "startedAt": "2026-12-29T00:02:32.550Z",
-  "durationS": 239.3,
+  "startedAt": "2026-12-29T02:23:20.452Z",
+  "durationS": 232.7,
   "status": "fix holds: no issue reproduced in 3 fallback recoveries",
   "exitCode": 0,
   "fatal": null,
   "checks": [
     {
-      "name": "Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)",
+      "name": "A: Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)",
       "hit": false
     },
     {
-      "name": "client.shutdown() leaves sockets/pools of replaced Hosts open",
+      "name": "A: client.shutdown() leaves sockets/pools of replaced Hosts open",
       "hit": false
     },
     {
-      "name": "ControlConnection health listeners registered more than once",
+      "name": "B: ControlConnection health listeners registered more than once",
       "hit": false
     },
     {
-      "name": "ControlConnection connection event handlers (topology/status/schema) registered more than once",
+      "name": "B2: ControlConnection connection event handlers (topology/status/schema) registered more than once",
       "hit": false
     },
     {
-      "name": "More than one concurrent ControlConnection reconnect loop",
+      "name": "B: More than one concurrent ControlConnection reconnect loop",
       "hit": false
     },
     {
-      "name": "ControlConnection._refresh() rejected (error discarded or unhandled)",
+      "name": "C: ControlConnection._refresh() rejected (error discarded or unhandled)",
       "hit": false
     },
     {
@@ -48,11 +48,11 @@
       "hit": false
     },
     {
-      "name": "ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature)",
+      "name": "C: ControlConnection has no connection and no reconnect scheduled after recovery",
       "hit": false
     },
     {
-      "name": "Process does not exit by itself after client.shutdown() (still alive after 10 s)",
+      "name": "A, F: Process does not exit by itself after client.shutdown() (still alive after 10 s)",
       "hit": false
     }
   ],
@@ -62,8 +62,8 @@
   "cycles": [
     {
       "cycle": 1,
-      "reconnectLoops": 1.1,
-      "fallbackAttempts": 28,
+      "reconnectLoops": 0.9,
+      "fallbackAttempts": 27,
       "fallbackRecoveries": 1,
       "hostReplaced": false,
       "socketCloseListeners": 2,
@@ -71,16 +71,16 @@
       "eventListeners": 1,
       "aliveOrphans": 0,
       "sockets": 2,
-      "logLine": 404,
+      "logLine": 391,
       "queriesRecovered": true,
-      "recoveryMs": 6,
-      "downLogLine": 265,
+      "recoveryMs": 1005,
+      "downLogLine": 252,
       "controlConnectionLost": false
     },
     {
       "cycle": 2,
       "reconnectLoops": 0.9,
-      "fallbackAttempts": 28,
+      "fallbackAttempts": 27,
       "fallbackRecoveries": 1,
       "hostReplaced": false,
       "socketCloseListeners": 2,
@@ -88,27 +88,27 @@
       "eventListeners": 1,
       "aliveOrphans": 0,
       "sockets": 2,
-      "logLine": 789,
+      "logLine": 765,
       "queriesRecovered": true,
-      "recoveryMs": 26,
-      "downLogLine": 639,
+      "recoveryMs": 2017,
+      "downLogLine": 624,
       "controlConnectionLost": false
     },
     {
       "cycle": 3,
       "reconnectLoops": 0.9,
-      "fallbackAttempts": 28,
+      "fallbackAttempts": 27,
       "fallbackRecoveries": 1,
       "hostReplaced": false,
       "socketCloseListeners": 2,
       "downListeners": 2,
       "eventListeners": 1,
       "aliveOrphans": 0,
-      "sockets": 2,
-      "logLine": 1171,
+      "sockets": 1,
+      "logLine": 1142,
       "queriesRecovered": true,
-      "recoveryMs": 12,
-      "downLogLine": 1019,
+      "recoveryMs": 6,
+      "downLogLine": 1000,
       "controlConnectionLost": false
     }
   ],
@@ -126,7 +126,7 @@
     "eventListeners": 1,
     "aliveOrphans": 0,
     "sockets": 0,
-    "logLine": 1179
+    "logLine": 1150
   },
   "refreshErrors": [],
   "resultsFile": "results-patched.md",

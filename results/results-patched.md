@@ -1,24 +1,24 @@
 # cassandra-driver ControlConnection reconnect test: results (patched driver)
 
 - Driver: patched 4.10.0 (v4.10.0-5-g839f8df), **modified driver** (see Driver below)
-- Started: 2026-12-29T00:02:32.550Z
-- Duration: 239.3 s
+- Started: 2026-12-29T02:23:20.452Z
+- Duration: 232.7 s
 - Status: **fix holds: no issue reproduced in 3 fallback recoveries**
-- Full log: [results-patched.console-output.log](results-patched.console-output.log) (`Lnnn` links below point to lines in this log)
+- Full log: [results-patched.console-output.log](results-patched.console-output.log)
 
 ## Checks
 
 | Result | Check |
 | --- | --- |
-| not seen | Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected) |
-| not seen | client.shutdown() leaves sockets/pools of replaced Hosts open |
-| not seen | ControlConnection health listeners registered more than once |
-| not seen | ControlConnection connection event handlers (topology/status/schema) registered more than once |
-| not seen | More than one concurrent ControlConnection reconnect loop |
-| not seen | ControlConnection._refresh() rejected (error discarded or unhandled) |
+| not seen | A: Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected) |
+| not seen | A: client.shutdown() leaves sockets/pools of replaced Hosts open |
+| not seen | B: ControlConnection health listeners registered more than once |
+| not seen | B2: ControlConnection connection event handlers (topology/status/schema) registered more than once |
+| not seen | B: More than one concurrent ControlConnection reconnect loop |
+| not seen | C: ControlConnection._refresh() rejected (error discarded or unhandled) |
 | not seen | Client did not recover within 120 s after Cassandra restarted |
-| not seen | ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature) |
-| not seen | Process does not exit by itself after client.shutdown() (still alive after 10 s) |
+| not seen | C: ControlConnection has no connection and no reconnect scheduled after recovery |
+| not seen | A, F: Process does not exit by itself after client.shutdown() (still alive after 10 s) |
 
 ## Process exit
 
@@ -32,16 +32,16 @@ Process exited on its own after client.shutdown().
 
 | Cycle | Reconnect loops (expected 1) | Fallback attempts | Fallback recoveries | Host replaced | Alive replaced Hosts | 'socketClose' listeners | 'down' listeners | Event handlers | Open sockets | Recovered after | Log (down / up) |
 | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 1.1 | 28 | 1 | no | 0 | 2 | 2 | 1 | 2 | 6 ms | [L265](results-patched.console-output.log#L265) / [L404](results-patched.console-output.log#L404) |
-| 2 | 0.9 | 28 | 1 | no | 0 | 2 | 2 | 1 | 2 | 26 ms | [L639](results-patched.console-output.log#L639) / [L789](results-patched.console-output.log#L789) |
-| 3 | 0.9 | 28 | 1 | no | 0 | 2 | 2 | 1 | 2 | 12 ms | [L1019](results-patched.console-output.log#L1019) / [L1171](results-patched.console-output.log#L1171) |
+| 1 | 0.9 | 27 | 1 | no | 0 | 2 | 2 | 1 | 2 | 1005 ms | [L252](results-patched.console-output.log#L252) / [L391](results-patched.console-output.log#L391) |
+| 2 | 0.9 | 27 | 1 | no | 0 | 2 | 2 | 1 | 2 | 2017 ms | [L624](results-patched.console-output.log#L624) / [L765](results-patched.console-output.log#L765) |
+| 3 | 0.9 | 27 | 1 | no | 0 | 2 | 2 | 1 | 1 | 6 ms | [L1000](results-patched.console-output.log#L1000) / [L1142](results-patched.console-output.log#L1142) |
 
 ## Snapshots
 
 | Snapshot | 'socketClose' listeners | 'down' listeners | Event handlers | Alive replaced Hosts | Open sockets | Log |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | baseline (connected) | 2 | 2 | 1 | 0 | 1 | [L18](results-patched.console-output.log#L18) |
-| after client.shutdown() | 2 | 2 | 1 | 0 | 0 | [L1179](results-patched.console-output.log#L1179) |
+| after client.shutdown() | 2 | 2 | 1 | 0 | 0 | [L1150](results-patched.console-output.log#L1150) |
 
 ## ControlConnection._refresh() rejections / unhandled rejections
 

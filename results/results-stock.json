@@ -7,34 +7,34 @@
     "gitDescribe": null,
     "gitCommits": []
   },
-  "startedAt": "2026-12-28T23:28:18.580Z",
-  "durationS": 264.9,
-  "status": "6 of 9 issues REPRODUCED",
+  "startedAt": "2026-12-29T02:14:38.339Z",
+  "durationS": 272.6,
+  "status": "6 of 9 Issues Reproduced",
   "exitCode": 1,
   "fatal": null,
   "checks": [
     {
-      "name": "Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)",
+      "name": "A: Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)",
       "hit": true
     },
     {
-      "name": "client.shutdown() leaves sockets/pools of replaced Hosts open",
+      "name": "A: client.shutdown() leaves sockets/pools of replaced Hosts open",
       "hit": true
     },
     {
-      "name": "ControlConnection health listeners registered more than once",
+      "name": "B: ControlConnection health listeners registered more than once",
       "hit": true
     },
     {
-      "name": "ControlConnection connection event handlers (topology/status/schema) registered more than once",
+      "name": "B2: ControlConnection connection event handlers (topology/status/schema) registered more than once",
       "hit": true
     },
     {
-      "name": "More than one concurrent ControlConnection reconnect loop",
+      "name": "B: More than one concurrent ControlConnection reconnect loop",
       "hit": true
     },
     {
-      "name": "ControlConnection._refresh() rejected (error discarded or unhandled)",
+      "name": "C: ControlConnection._refresh() rejected (error discarded or unhandled)",
       "hit": false
     },
     {
@@ -42,16 +42,16 @@
       "hit": false
     },
     {
-      "name": "ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature)",
+      "name": "C: ControlConnection has no connection and no reconnect scheduled after recovery",
       "hit": false
     },
     {
-      "name": "Process does not exit by itself after client.shutdown() (still alive after 10 s)",
+      "name": "A, F: Process does not exit by itself after client.shutdown() (still alive after 10 s)",
       "hit": true
     }
   ],
   "notes": [],
-  "fallbackRecoveries": 5,
+  "fallbackRecoveries": 7,
   "stillAlive": true,
   "cycles": [
     {
@@ -67,42 +67,42 @@
       "sockets": 2,
       "logLine": 235,
       "queriesRecovered": true,
-      "recoveryMs": 8012,
+      "recoveryMs": 12018,
       "downLogLine": 168,
       "controlConnectionLost": false
     },
     {
       "cycle": 2,
       "reconnectLoops": 1.9,
-      "fallbackAttempts": 29,
-      "fallbackRecoveries": 1,
+      "fallbackAttempts": 30,
+      "fallbackRecoveries": 2,
       "hostReplaced": true,
-      "socketCloseListeners": 4,
-      "downListeners": 4,
-      "eventListeners": 3,
+      "socketCloseListeners": 6,
+      "downListeners": 5,
+      "eventListeners": 4,
       "aliveOrphans": 2,
-      "sockets": 3,
-      "logLine": 644,
+      "sockets": 4,
+      "logLine": 657,
       "queriesRecovered": true,
-      "recoveryMs": 11,
+      "recoveryMs": 13020,
       "downLogLine": 536,
       "controlConnectionLost": false
     },
     {
       "cycle": 3,
-      "reconnectLoops": 2.8,
-      "fallbackAttempts": 45,
-      "fallbackRecoveries": 3,
+      "reconnectLoops": 3.7,
+      "fallbackAttempts": 60,
+      "fallbackRecoveries": 4,
       "hostReplaced": true,
-      "socketCloseListeners": 9,
-      "downListeners": 7,
-      "eventListeners": 6,
+      "socketCloseListeners": 12,
+      "downListeners": 9,
+      "eventListeners": 8,
       "aliveOrphans": 3,
-      "sockets": 6,
-      "logLine": 1268,
+      "sockets": 7,
+      "logLine": 1480,
       "queriesRecovered": true,
-      "recoveryMs": 9010,
-      "downLogLine": 1091,
+      "recoveryMs": 13035,
+      "downLogLine": 1249,
       "controlConnectionLost": false
     }
   ],
@@ -115,12 +115,12 @@
     "logLine": 13
   },
   "after": {
-    "socketCloseListeners": 9,
-    "downListeners": 7,
-    "eventListeners": 6,
+    "socketCloseListeners": 12,
+    "downListeners": 9,
+    "eventListeners": 8,
     "aliveOrphans": 3,
-    "sockets": 5,
-    "logLine": 1281
+    "sockets": 6,
+    "logLine": 1495
   },
   "refreshErrors": [],
   "resultsFile": "results-stock.md",

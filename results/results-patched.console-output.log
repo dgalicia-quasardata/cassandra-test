@@ -1,37 +1,37 @@
 [+0.001s] node v24.18.0, Linux 6.19.3-edge-rockchip64, DRIVER=patched (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver)
-[+0.262s] cassandra-driver 4.10.0 from /home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver, git v4.10.0-5-g839f8df
-[+0.262s]     patch: 839f8df Connection: clear the heartbeat timer when the socket closes during startup
-[+0.262s]     patch: 3ba3bb1 ControlConnection: close the connection when _initializeConnection() setup fails
-[+0.263s]     patch: 556151c ControlConnection: run one _refresh() at a time and always reschedule on failure
-[+0.263s]     patch: c482e5c ControlConnection: register health listeners and connection events once per reconnection
-[+0.263s]     patch: e2f567d ControlConnection: reuse the existing Host when reconnecting through _initializeConnection
-[+1.340s] Database version for 127.0.1.1: Cassandra 5.0.9, image arm64v8/cassandra:5.0 (sha256:761db2fafcbc71310b7e6c4cd08749a03679f808ef96749e54d83957b865be7d)
-[+1.472s] Cassandra release_version=5.0.9 data_center=datacenter1
-[+1.474s] driver info Client: Connecting to cluster using 'Apache Cassandra Node.js Driver' version 4.10.0
-[+1.478s] driver info ControlConnection: Getting first connection
-[+1.493s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
-[+1.495s] driver info ControlConnection: Refreshing local and peers info
-[+1.503s] driver info ControlConnection: Adding host 127.0.1.1:9042
-[+1.504s] driver info ControlConnection: Local info retrieved
-[+1.509s] driver info ControlConnection: Peers info retrieved
-[+1.521s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
-[+4.820s] --- baseline (connected)
-[+4.821s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
-[+4.821s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
-[+4.821s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
-[+4.821s]     open TCP sockets to :127.0.1.1:9042 = 1; queries ok=0 failed=0
-[+4.821s]     connection event handlers (nodeTopologyChange) on CC connection=1
-[+4.821s] ================ cycle 1/3: stopping Cassandra
+[+0.188s] cassandra-driver 4.10.0 from /home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver, git v4.10.0-5-g839f8df
+[+0.188s]     patch: 839f8df Connection: clear the heartbeat timer when the socket closes during startup
+[+0.188s]     patch: 3ba3bb1 ControlConnection: close the connection when _initializeConnection() setup fails
+[+0.188s]     patch: 556151c ControlConnection: run one _refresh() at a time and always reschedule on failure
+[+0.188s]     patch: c482e5c ControlConnection: register health listeners and connection events once per reconnection
+[+0.188s]     patch: e2f567d ControlConnection: reuse the existing Host when reconnecting through _initializeConnection
+[+1.167s] Database version for 127.0.1.1: Cassandra 5.0.9, image arm64v8/cassandra:5.0 (sha256:761db2fafcbc71310b7e6c4cd08749a03679f808ef96749e54d83957b865be7d)
+[+1.279s] Cassandra release_version=5.0.9 data_center=datacenter1
+[+1.280s] driver info Client: Connecting to cluster using 'Apache Cassandra Node.js Driver' version 4.10.0
+[+1.284s] driver info ControlConnection: Getting first connection
+[+1.297s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
+[+1.299s] driver info ControlConnection: Refreshing local and peers info
+[+1.307s] driver info ControlConnection: Adding host 127.0.1.1:9042
+[+1.307s] driver info ControlConnection: Local info retrieved
+[+1.314s] driver info ControlConnection: Peers info retrieved
+[+1.328s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
+[+4.298s] --- baseline (connected)
+[+4.299s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+4.300s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
+[+4.300s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
+[+4.300s]     open TCP sockets to :127.0.1.1:9042 = 1; queries ok=0 failed=0
+[+4.301s]     connection event handlers (nodeTopologyChange) on CC connection=1
+[+4.301s] ================ cycle 1/3: stopping Cassandra
 Stopping cassandra1
-[+4.950s] driver warning ControlConnection: Received status change to DOWN for host 127.0.1.1:9042
-[+4.960s] driver warning Host: Host 127.0.1.1:9042 considered as DOWN. Reconnection delay 2000ms.
-[+4.961s] driver warning ControlConnection: Host 127.0.1.1:9042 used by the ControlConnection DOWN, connection to 127.0.1.1:9042 will not longer be used
-[+4.962s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+4.963s] event hostDown Host#1 127.0.1.1:9042
-[+4.965s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+4.966s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+4.967s] driver info ControlConnection: Getting first connection
-[+4.979s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+4.417s] driver warning ControlConnection: Received status change to DOWN for host 127.0.1.1:9042
+[+4.422s] driver warning Host: Host 127.0.1.1:9042 considered as DOWN. Reconnection delay 2000ms.
+[+4.423s] driver warning ControlConnection: Host 127.0.1.1:9042 used by the ControlConnection DOWN, connection to 127.0.1.1:9042 will not longer be used
+[+4.423s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+4.423s] event hostDown Host#1 127.0.1.1:9042
+[+4.424s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+4.424s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+4.424s] driver info ControlConnection: Getting first connection
+[+4.428s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -39,12 +39,12 @@ Stopping cassandra1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+4.979s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+6.979s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+6.980s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+6.980s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+6.980s] driver info ControlConnection: Getting first connection
-[+6.982s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+4.429s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+6.429s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+6.430s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+6.431s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+6.431s] driver info ControlConnection: Getting first connection
+[+6.438s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -52,12 +52,12 @@ Stopping cassandra1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+6.982s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+8.983s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+8.983s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+8.984s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+8.984s] driver info ControlConnection: Getting first connection
-[+8.988s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+6.439s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+8.440s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+8.440s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+8.441s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+8.441s] driver info ControlConnection: Getting first connection
+[+8.443s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -65,12 +65,13 @@ Stopping cassandra1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+8.989s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+10.990s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+10.991s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+10.991s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+10.992s] driver info ControlConnection: Getting first connection
-[+11.000s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+8.443s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+10.263s] containers stopped
+[+10.444s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+10.444s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+10.445s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+10.445s] driver info ControlConnection: Getting first connection
+[+10.449s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -78,13 +79,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+11.001s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+11.055s] containers stopped
-[+13.001s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+13.002s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+13.002s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+13.002s] driver info ControlConnection: Getting first connection
-[+13.003s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+10.449s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+12.449s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+12.450s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+12.450s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+12.450s] driver info ControlConnection: Getting first connection
+[+12.452s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -92,12 +92,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+13.003s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+15.003s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+15.004s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+15.004s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+15.004s] driver info ControlConnection: Getting first connection
-[+15.005s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+12.453s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+14.453s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+14.453s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+14.454s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+14.454s] driver info ControlConnection: Getting first connection
+[+14.456s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -105,12 +105,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+15.005s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+17.005s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+17.005s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+17.006s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+17.006s] driver info ControlConnection: Getting first connection
-[+17.007s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+14.456s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+16.456s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+16.457s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+16.457s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+16.457s] driver info ControlConnection: Getting first connection
+[+16.458s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -118,12 +118,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+17.007s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+19.007s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+19.007s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+19.008s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+19.008s] driver info ControlConnection: Getting first connection
-[+19.009s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+16.458s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+18.459s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+18.459s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+18.459s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+18.459s] driver info ControlConnection: Getting first connection
+[+18.460s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -131,12 +131,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+19.009s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+21.008s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+21.009s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+21.009s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+21.009s] driver info ControlConnection: Getting first connection
-[+21.010s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+18.460s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+20.461s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+20.461s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+20.462s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+20.462s] driver info ControlConnection: Getting first connection
+[+20.464s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -144,12 +144,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+21.010s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+23.011s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+23.011s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+23.012s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+23.012s] driver info ControlConnection: Getting first connection
-[+23.014s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+20.464s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+22.465s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+22.465s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+22.466s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+22.466s] driver info ControlConnection: Getting first connection
+[+22.467s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -157,12 +157,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+23.015s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+25.015s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+25.015s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+25.016s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+25.016s] driver info ControlConnection: Getting first connection
-[+25.018s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+22.467s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+24.467s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+24.468s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+24.468s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+24.468s] driver info ControlConnection: Getting first connection
+[+24.469s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -170,12 +170,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+25.018s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+27.018s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+27.019s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+27.019s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+27.019s] driver info ControlConnection: Getting first connection
-[+27.020s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+24.469s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+26.470s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+26.470s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+26.470s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+26.470s] driver info ControlConnection: Getting first connection
+[+26.471s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -183,12 +183,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+27.020s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+29.020s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+29.020s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+29.021s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+29.021s] driver info ControlConnection: Getting first connection
-[+29.022s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+26.472s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+28.472s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+28.472s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+28.472s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+28.472s] driver info ControlConnection: Getting first connection
+[+28.473s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -196,12 +196,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+29.022s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+31.021s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+31.021s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+31.022s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+31.022s] driver info ControlConnection: Getting first connection
-[+31.023s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+28.473s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+30.474s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+30.474s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+30.474s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+30.474s] driver info ControlConnection: Getting first connection
+[+30.475s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -209,12 +209,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+31.023s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+33.022s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+33.023s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+33.023s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+33.023s] driver info ControlConnection: Getting first connection
-[+33.024s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+30.475s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+32.476s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+32.477s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+32.477s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+32.477s] driver info ControlConnection: Getting first connection
+[+32.480s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -222,12 +222,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+33.024s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+35.025s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+35.025s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+35.026s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+35.026s] driver info ControlConnection: Getting first connection
-[+35.027s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+32.480s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+34.481s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+34.482s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+34.482s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+34.482s] driver info ControlConnection: Getting first connection
+[+34.484s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -235,12 +235,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+35.027s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+37.027s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+37.027s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+37.028s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+37.028s] driver info ControlConnection: Getting first connection
-[+37.028s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+34.484s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+36.484s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+36.485s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+36.486s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+36.486s] driver info ControlConnection: Getting first connection
+[+36.489s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -248,58 +248,32 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+37.029s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+39.029s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+39.029s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+39.029s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+39.029s] driver info ControlConnection: Getting first connection
-[+39.030s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
-    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
-  errno: -111,
-  code: 'ECONNREFUSED',
-  syscall: 'connect',
-  address: '127.0.1.1',
-  port: 9042
-}. See innerErrors.
-[+39.030s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+39.056s] --- cycle 1: database down
-[+39.056s]     client.hosts: Host#1 127.0.1.1:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
-[+39.056s]     ControlConnection host=null connection=null
-[+39.056s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
-[+39.056s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=0 failed=34 (last: NoHostAvailableError: All host(s) tried for query failed.)
-[+39.056s]     connection event handlers (nodeTopologyChange) on CC connection=null
-[+39.056s]     ControlConnection reconnect attempts in 15001 ms: 8 => ~1.1 concurrent reconnect loop(s) (expected: 1)
-[+39.056s] ================ cycle 1/3: starting Cassandra
+[+36.489s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+38.264s] --- cycle 1: database down
+[+38.265s]     client.hosts: Host#1 127.0.1.1:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+38.265s]     ControlConnection host=null connection=null
+[+38.265s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
+[+38.265s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=0 failed=33 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+38.265s]     connection event handlers (nodeTopologyChange) on CC connection=null
+[+38.265s]     ControlConnection reconnect attempts in 15000 ms: 7 => ~0.9 concurrent reconnect loop(s) (expected: 1)
+[+38.265s] ================ cycle 1/3: starting Cassandra
 Starting cassandra1 at 127.0.1.1
-[+41.031s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+41.032s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+41.032s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+41.033s] driver info ControlConnection: Getting first connection
-[+41.042s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
-    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
-    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
-    at Socket.emit (node:events:509:28)
-    at TCP.<anonymous> (node:net:351:12) {
-  info: 'Cassandra Driver Error',
-  isSocketError: true
-}. See innerErrors.
-[+41.042s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+43.043s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+43.043s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+43.043s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+43.043s] driver info ControlConnection: Getting first connection
-[+43.045s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
+[+38.489s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+38.490s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+38.490s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+38.490s] driver info ControlConnection: Getting first connection
+[+39.463s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
     at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
   errno: -104,
   code: 'ECONNRESET',
   syscall: 'read'
 }. See innerErrors.
-[+43.045s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+45.046s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+45.046s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+45.046s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+45.046s] driver info ControlConnection: Getting first connection
-[+45.048s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+39.463s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+41.464s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+41.465s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+41.465s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+41.465s] driver info ControlConnection: Getting first connection
+[+41.471s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -307,12 +281,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+45.048s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+47.048s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+47.049s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+47.050s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+47.050s] driver info ControlConnection: Getting first connection
-[+47.055s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+41.472s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+43.473s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+43.473s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+43.474s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+43.474s] driver info ControlConnection: Getting first connection
+[+43.484s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -320,12 +294,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+47.056s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+49.056s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+49.056s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+49.057s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+49.057s] driver info ControlConnection: Getting first connection
-[+49.062s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+43.485s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+45.487s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+45.488s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+45.489s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+45.489s] driver info ControlConnection: Getting first connection
+[+45.500s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -333,23 +307,62 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+49.063s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+51.063s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+51.064s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+51.064s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+51.064s] driver info ControlConnection: Getting first connection
-[+51.066s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
+[+45.501s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+47.502s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+47.503s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+47.504s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+47.504s] driver info ControlConnection: Getting first connection
+[+47.511s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
+    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:351:12) {
+  info: 'Cassandra Driver Error',
+  isSocketError: true
+}. See innerErrors.
+[+47.514s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+49.514s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+49.515s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+49.515s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+49.515s] driver info ControlConnection: Getting first connection
+[+49.520s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
+    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:351:12) {
+  info: 'Cassandra Driver Error',
+  isSocketError: true
+}. See innerErrors.
+[+49.520s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+51.520s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+51.521s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+51.522s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+51.522s] driver info ControlConnection: Getting first connection
+[+51.526s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
+    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:351:12) {
+  info: 'Cassandra Driver Error',
+  isSocketError: true
+}. See innerErrors.
+[+51.527s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+53.528s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+53.528s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+53.528s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+53.528s] driver info ControlConnection: Getting first connection
+[+53.530s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
     at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
   errno: -104,
   code: 'ECONNRESET',
   syscall: 'read'
 }. See innerErrors.
-[+51.066s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+53.066s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+53.066s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+53.066s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+53.067s] driver info ControlConnection: Getting first connection
-[+53.068s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+53.530s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+55.531s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+55.532s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+55.532s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+55.532s] driver info ControlConnection: Getting first connection
+[+55.535s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -357,108 +370,80 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+53.068s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+55.068s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+55.069s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+55.069s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+55.069s] driver info ControlConnection: Getting first connection
-[+55.071s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
-    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
-    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
-    at Socket.emit (node:events:509:28)
-    at TCP.<anonymous> (node:net:351:12) {
-  info: 'Cassandra Driver Error',
-  isSocketError: true
-}. See innerErrors.
-[+55.071s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+57.070s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+57.070s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+57.071s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+57.071s] driver info ControlConnection: Getting first connection
-[+57.074s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
-    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
-    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
-    at Socket.emit (node:events:509:28)
-    at TCP.<anonymous> (node:net:351:12) {
-  info: 'Cassandra Driver Error',
-  isSocketError: true
-}. See innerErrors.
-[+57.074s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+59.075s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+59.075s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+59.076s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+59.076s] driver info ControlConnection: Getting first connection
-[+59.122s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
-[+59.151s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
-[+59.187s] driver info ControlConnection: Refreshing local and peers info
-[+59.266s] driver info ControlConnection: Reusing host 127.0.1.1:9042
-[+59.266s] driver info ControlConnection: Local info retrieved
-[+59.290s] driver info ControlConnection: Peers info retrieved
-[+59.293s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
-[+59.294s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
-[+59.294s] ControlConnection recovered through _initializeConnection() (fallback recovery #1)
-[+59.294s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042 and up to date
-[+60.246s] driver info Host: Setting host 127.0.1.1:9042 as UP
-[+60.246s] event hostUp Host#1 127.0.1.1:9042
+[+55.535s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
 cassandra1 is ready at 127.0.1.1:9042
-[+81.922s] --- cycle 1: database up again (+20000 ms)
-[+81.922s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=2 reconnectScheduled=false poolClosing=false
-[+81.922s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
-[+81.922s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
-[+81.922s]     open TCP sockets to :127.0.1.1:9042 = 2; queries ok=22 failed=21 (last: NoHostAvailableError: All host(s) tried for query failed.)
-[+81.923s]     connection event handlers (nodeTopologyChange) on CC connection=1
-[+81.923s] ================ cycle 2/3: stopping Cassandra
+[+57.528s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
+[+57.536s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+57.537s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+57.538s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+57.538s] driver info ControlConnection: Getting first connection
+[+57.561s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
+[+57.567s] driver info ControlConnection: Refreshing local and peers info
+[+57.588s] driver info ControlConnection: Reusing host 127.0.1.1:9042
+[+57.592s] driver info ControlConnection: Local info retrieved
+[+57.610s] driver info ControlConnection: Peers info retrieved
+[+57.618s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
+[+57.620s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
+[+57.621s] ControlConnection recovered through _initializeConnection() (fallback recovery #1)
+[+57.622s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042 and up to date
+[+58.297s] driver info Host: Setting host 127.0.1.1:9042 as UP
+[+58.297s] event hostUp Host#1 127.0.1.1:9042
+[+78.482s] --- cycle 1: database up again (+20000 ms)
+[+78.482s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=2 reconnectScheduled=false poolClosing=false
+[+78.482s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
+[+78.482s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
+[+78.482s]     open TCP sockets to :127.0.1.1:9042 = 2; queries ok=21 failed=20 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+78.483s]     connection event handlers (nodeTopologyChange) on CC connection=1
+[+78.483s] ================ cycle 2/3: stopping Cassandra
 Stopping cassandra1
-[+82.025s] driver warning ControlConnection: Received status change to DOWN for host 127.0.1.1:9042
-[+82.034s] driver warning ControlConnection: Connection to 127.0.1.1:9042 used by the ControlConnection was closed
-[+82.034s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+82.034s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
-[+82.034s] driver info ControlConnection: Refreshing local and peers info
-[+82.035s] driver warning Host: Host 127.0.1.1:9042 considered as DOWN. Reconnection delay 2000ms.
-[+82.035s] event hostDown Host#1 127.0.1.1:9042
-[+82.035s] driver error ControlConnection: ControlConnection failed to retrieve topology and keyspaces information | Socket was closed
-[+82.035s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+82.035s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+82.035s] driver info ControlConnection: Getting first connection
-[+82.037s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
+[+78.666s] driver warning ControlConnection: Received status change to DOWN for host 127.0.1.1:9042
+[+78.668s] driver warning ControlConnection: Connection to 127.0.1.1:9042 used by the ControlConnection was closed
+[+78.669s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+78.669s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
+[+78.670s] driver info ControlConnection: Refreshing local and peers info
+[+78.672s] driver warning Host: Host 127.0.1.1:9042 considered as DOWN. Reconnection delay 2000ms.
+[+78.672s] event hostDown Host#1 127.0.1.1:9042
+[+78.673s] driver error ControlConnection: ControlConnection failed to retrieve topology and keyspaces information | Socket was closed
+[+78.674s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+78.674s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+78.674s] driver info ControlConnection: Getting first connection
+[+78.679s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
+    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:351:12) {
+  info: 'Cassandra Driver Error',
+  isSocketError: true
+}. See innerErrors.
+[+78.680s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+80.681s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+80.681s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+80.681s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+80.681s] driver info ControlConnection: Getting first connection
+[+80.683s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
     at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
   errno: -104,
   code: 'ECONNRESET',
   syscall: 'read'
 }. See innerErrors.
-[+82.038s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+84.037s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+84.038s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+84.039s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+84.039s] driver info ControlConnection: Getting first connection
-[+84.043s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
-    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
-    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
-    at Socket.emit (node:events:509:28)
-    at TCP.<anonymous> (node:net:351:12) {
-  info: 'Cassandra Driver Error',
-  isSocketError: true
+[+80.683s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+82.683s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+82.684s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+82.684s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+82.684s] driver info ControlConnection: Getting first connection
+[+82.685s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
 }. See innerErrors.
-[+84.043s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+86.043s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+86.044s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+86.044s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+86.044s] driver info ControlConnection: Getting first connection
-[+86.047s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
-    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
-    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
-    at Socket.emit (node:events:509:28)
-    at TCP.<anonymous> (node:net:351:12) {
-  info: 'Cassandra Driver Error',
-  isSocketError: true
-}. See innerErrors.
-[+86.047s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+87.842s] containers stopped
-[+88.047s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+88.047s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+88.048s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+88.048s] driver info ControlConnection: Getting first connection
-[+88.049s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+82.685s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+84.292s] containers stopped
+[+84.686s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+84.687s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+84.687s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+84.687s] driver info ControlConnection: Getting first connection
+[+84.689s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -466,12 +451,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+88.049s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+90.049s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+90.049s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+90.049s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+90.049s] driver info ControlConnection: Getting first connection
-[+90.051s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+84.689s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+86.689s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+86.689s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+86.690s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+86.690s] driver info ControlConnection: Getting first connection
+[+86.691s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -479,12 +464,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+90.051s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+92.051s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+92.052s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+92.052s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+92.052s] driver info ControlConnection: Getting first connection
-[+92.054s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+86.691s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+88.690s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+88.691s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+88.691s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+88.691s] driver info ControlConnection: Getting first connection
+[+88.692s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -492,12 +477,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+92.054s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+94.055s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+94.056s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+94.056s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+94.057s] driver info ControlConnection: Getting first connection
-[+94.060s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+88.692s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+90.691s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+90.692s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+90.692s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+90.692s] driver info ControlConnection: Getting first connection
+[+90.694s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -505,12 +490,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+94.060s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+96.061s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+96.061s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+96.061s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+96.061s] driver info ControlConnection: Getting first connection
-[+96.062s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+90.694s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+92.695s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+92.695s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+92.696s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+92.696s] driver info ControlConnection: Getting first connection
+[+92.698s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -518,12 +503,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+96.062s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+98.063s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+98.063s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+98.064s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+98.064s] driver info ControlConnection: Getting first connection
-[+98.068s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+92.698s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+94.698s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+94.699s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+94.700s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+94.700s] driver info ControlConnection: Getting first connection
+[+94.704s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -531,12 +516,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+98.068s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+100.069s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+100.070s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+100.070s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+100.070s] driver info ControlConnection: Getting first connection
-[+100.072s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+94.704s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+96.704s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+96.705s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+96.705s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+96.705s] driver info ControlConnection: Getting first connection
+[+96.707s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -544,12 +529,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+100.072s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+102.073s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+102.073s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+102.074s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+102.074s] driver info ControlConnection: Getting first connection
-[+102.076s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+96.707s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+98.708s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+98.709s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+98.709s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+98.709s] driver info ControlConnection: Getting first connection
+[+98.711s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -557,12 +542,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+102.076s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+104.076s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+104.076s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+104.077s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+104.077s] driver info ControlConnection: Getting first connection
-[+104.077s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+98.711s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+100.711s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+100.712s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+100.712s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+100.712s] driver info ControlConnection: Getting first connection
+[+100.714s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -570,12 +555,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+104.077s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+106.077s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+106.078s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+106.079s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+106.079s] driver info ControlConnection: Getting first connection
-[+106.082s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+100.714s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+102.714s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+102.715s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+102.715s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+102.715s] driver info ControlConnection: Getting first connection
+[+102.716s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -583,12 +568,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+106.082s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+108.083s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+108.084s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+108.084s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+108.084s] driver info ControlConnection: Getting first connection
-[+108.088s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+102.716s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+104.716s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+104.716s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+104.716s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+104.716s] driver info ControlConnection: Getting first connection
+[+104.717s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -596,12 +581,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+108.088s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+110.089s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+110.090s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+110.090s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+110.091s] driver info ControlConnection: Getting first connection
-[+110.095s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+104.717s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+106.718s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+106.718s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+106.719s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+106.719s] driver info ControlConnection: Getting first connection
+[+106.721s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -609,12 +594,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+110.095s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+112.096s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+112.097s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+112.097s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+112.097s] driver info ControlConnection: Getting first connection
-[+112.099s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+106.721s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+108.721s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+108.722s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+108.723s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+108.723s] driver info ControlConnection: Getting first connection
+[+108.725s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -622,12 +607,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+112.100s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+114.099s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+114.100s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+114.100s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+114.100s] driver info ControlConnection: Getting first connection
-[+114.101s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+108.725s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+110.729s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+110.729s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+110.730s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+110.730s] driver info ControlConnection: Getting first connection
+[+110.731s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -635,32 +620,32 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+114.101s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+115.842s] --- cycle 2: database down
-[+115.842s]     client.hosts: Host#1 127.0.1.1:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
-[+115.842s]     ControlConnection host=null connection=null
-[+115.842s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
-[+115.842s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=0 failed=33 (last: NoHostAvailableError: All host(s) tried for query failed.)
-[+115.842s]     connection event handlers (nodeTopologyChange) on CC connection=null
-[+115.842s]     ControlConnection reconnect attempts in 15000 ms: 7 => ~0.9 concurrent reconnect loop(s) (expected: 1)
-[+115.842s] ================ cycle 2/3: starting Cassandra
+[+110.731s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+112.293s] --- cycle 2: database down
+[+112.293s]     client.hosts: Host#1 127.0.1.1:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+112.294s]     ControlConnection host=null connection=null
+[+112.294s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
+[+112.294s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=0 failed=33 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+112.294s]     connection event handlers (nodeTopologyChange) on CC connection=null
+[+112.294s]     ControlConnection reconnect attempts in 15001 ms: 7 => ~0.9 concurrent reconnect loop(s) (expected: 1)
+[+112.294s] ================ cycle 2/3: starting Cassandra
 Starting cassandra1 at 127.0.1.1
-[+116.102s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+116.102s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+116.102s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+116.102s] driver info ControlConnection: Getting first connection
-[+117.096s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
+[+112.732s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+112.732s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+112.733s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+112.733s] driver info ControlConnection: Getting first connection
+[+113.740s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
     at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
   errno: -104,
   code: 'ECONNRESET',
   syscall: 'read'
 }. See innerErrors.
-[+117.096s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+119.100s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+119.100s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+119.100s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+119.101s] driver info ControlConnection: Getting first connection
-[+119.106s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+113.740s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+115.741s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+115.742s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+115.742s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+115.742s] driver info ControlConnection: Getting first connection
+[+115.751s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -668,12 +653,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+119.106s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+121.108s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+121.108s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+121.109s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+121.109s] driver info ControlConnection: Getting first connection
-[+121.135s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+115.751s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+117.751s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+117.753s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+117.753s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+117.754s] driver info ControlConnection: Getting first connection
+[+117.766s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -681,34 +666,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+121.135s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+123.142s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+123.143s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+123.144s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+123.144s] driver info ControlConnection: Getting first connection
-[+123.154s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
-    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
-  errno: -104,
-  code: 'ECONNRESET',
-  syscall: 'read'
-}. See innerErrors.
-[+123.154s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+125.158s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+125.158s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+125.159s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+125.159s] driver info ControlConnection: Getting first connection
-[+125.165s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
-    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
-  errno: -104,
-  code: 'ECONNRESET',
-  syscall: 'read'
-}. See innerErrors.
-[+125.165s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+127.174s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+127.178s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+127.184s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+127.184s] driver info ControlConnection: Getting first connection
-[+127.195s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+117.769s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+119.771s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+119.772s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+119.772s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+119.772s] driver info ControlConnection: Getting first connection
+[+119.779s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -716,12 +679,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+127.196s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+129.197s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+129.198s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+129.199s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+129.199s] driver info ControlConnection: Getting first connection
-[+129.206s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+119.780s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+121.781s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+121.782s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+121.782s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+121.782s] driver info ControlConnection: Getting first connection
+[+121.789s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -729,12 +692,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+129.206s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+131.206s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+131.206s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+131.206s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+131.206s] driver info ControlConnection: Getting first connection
-[+131.209s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+121.789s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+123.790s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+123.790s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+123.791s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+123.791s] driver info ControlConnection: Getting first connection
+[+123.798s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -742,12 +705,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+131.209s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+133.208s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+133.209s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+133.209s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+133.209s] driver info ControlConnection: Getting first connection
-[+133.210s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+123.798s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+125.798s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+125.799s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+125.799s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+125.800s] driver info ControlConnection: Getting first connection
+[+125.804s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -755,12 +718,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+133.211s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+135.212s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+135.213s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+135.213s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+135.213s] driver info ControlConnection: Getting first connection
-[+135.216s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+125.805s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+127.806s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+127.807s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+127.807s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+127.807s] driver info ControlConnection: Getting first connection
+[+127.814s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -768,63 +731,68 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+135.216s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+137.217s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+137.218s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+137.218s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+137.218s] driver info ControlConnection: Getting first connection
-[+137.269s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
-[+137.291s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
-[+137.331s] driver info ControlConnection: Refreshing local and peers info
-[+137.412s] driver info ControlConnection: Reusing host 127.0.1.1:9042
-[+137.412s] driver info ControlConnection: Local info retrieved
-[+137.425s] driver info ControlConnection: Peers info retrieved
-[+137.434s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
-[+137.436s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
-[+137.436s] ControlConnection recovered through _initializeConnection() (fallback recovery #2)
-[+137.436s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042 and up to date
-[+138.928s] driver info Host: Setting host 127.0.1.1:9042 as UP
-[+138.928s] event hostUp Host#1 127.0.1.1:9042
+[+127.814s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+129.814s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+129.815s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+129.815s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+129.816s] driver info ControlConnection: Getting first connection
+[+129.821s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
+    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:351:12) {
+  info: 'Cassandra Driver Error',
+  isSocketError: true
+}. See innerErrors.
+[+129.822s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
 cassandra1 is ready at 127.0.1.1:9042
-[+159.064s] --- cycle 2: database up again (+20000 ms)
-[+159.064s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=2 reconnectScheduled=false poolClosing=false
-[+159.064s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
-[+159.064s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
-[+159.065s]     open TCP sockets to :127.0.1.1:9042 = 2; queries ok=20 failed=24 (last: NoHostAvailableError: All host(s) tried for query failed.)
-[+159.065s]     connection event handlers (nodeTopologyChange) on CC connection=1
-[+159.065s] ================ cycle 3/3: stopping Cassandra
+[+131.822s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+131.823s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+131.823s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+131.824s] driver info ControlConnection: Getting first connection
+[+131.837s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
+[+131.842s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
+[+131.850s] driver info ControlConnection: Refreshing local and peers info
+[+131.865s] driver info ControlConnection: Reusing host 127.0.1.1:9042
+[+131.865s] driver info ControlConnection: Local info retrieved
+[+131.873s] driver info ControlConnection: Peers info retrieved
+[+131.878s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
+[+131.881s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
+[+131.881s] ControlConnection recovered through _initializeConnection() (fallback recovery #2)
+[+131.881s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042 and up to date
+[+132.856s] driver info Host: Setting host 127.0.1.1:9042 as UP
+[+132.856s] event hostUp Host#1 127.0.1.1:9042
+[+153.252s] --- cycle 2: database up again (+20000 ms)
+[+153.253s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=2 reconnectScheduled=false poolClosing=false
+[+153.253s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
+[+153.253s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
+[+153.253s]     open TCP sockets to :127.0.1.1:9042 = 2; queries ok=20 failed=21 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+153.253s]     connection event handlers (nodeTopologyChange) on CC connection=1
+[+153.253s] ================ cycle 3/3: stopping Cassandra
 Stopping cassandra1
-[+159.180s] driver warning ControlConnection: Received status change to DOWN for host 127.0.1.1:9042
-[+159.184s] driver warning Host: Host 127.0.1.1:9042 considered as DOWN. Reconnection delay 2000ms.
-[+159.185s] event hostDown Host#1 127.0.1.1:9042
-[+159.185s] driver warning ControlConnection: Host 127.0.1.1:9042 used by the ControlConnection DOWN, connection to 127.0.1.1:9042 will not longer be used
-[+159.185s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+159.185s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+159.185s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+159.185s] driver info ControlConnection: Getting first connection
-[+159.187s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
+[+153.364s] driver warning ControlConnection: Received status change to DOWN for host 127.0.1.1:9042
+[+153.371s] driver warning ControlConnection: Connection to 127.0.1.1:9042 used by the ControlConnection was closed
+[+153.371s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+153.371s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
+[+153.371s] driver info ControlConnection: Refreshing local and peers info
+[+153.371s] driver warning Host: Host 127.0.1.1:9042 considered as DOWN. Reconnection delay 2000ms.
+[+153.371s] event hostDown Host#1 127.0.1.1:9042
+[+153.372s] driver error ControlConnection: ControlConnection failed to retrieve topology and keyspaces information | Socket was closed
+[+153.372s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+153.372s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+153.372s] driver info ControlConnection: Getting first connection
+[+153.374s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
     at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
   errno: -104,
   code: 'ECONNRESET',
   syscall: 'read'
 }. See innerErrors.
-[+159.187s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+161.188s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+161.188s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+161.188s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+161.188s] driver info ControlConnection: Getting first connection
-[+161.190s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
-    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
-  errno: -104,
-  code: 'ECONNRESET',
-  syscall: 'read'
-}. See innerErrors.
-[+161.190s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+163.189s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+163.189s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+163.189s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+163.190s] driver info ControlConnection: Getting first connection
-[+163.192s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+153.374s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+155.374s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+155.375s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+155.375s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+155.375s] driver info ControlConnection: Getting first connection
+[+155.376s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -832,13 +800,26 @@ Stopping cassandra1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+163.192s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+165.015s] containers stopped
-[+165.192s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+165.193s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+165.193s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+165.193s] driver info ControlConnection: Getting first connection
-[+165.194s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+155.376s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+157.376s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+157.377s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+157.377s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+157.377s] driver info ControlConnection: Getting first connection
+[+157.382s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+    at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
+    at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:351:12) {
+  info: 'Cassandra Driver Error',
+  isSocketError: true
+}. See innerErrors.
+[+157.382s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+159.249s] containers stopped
+[+159.383s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+159.384s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+159.384s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+159.385s] driver info ControlConnection: Getting first connection
+[+159.387s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -846,12 +827,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+165.194s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+167.194s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+167.195s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+167.195s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+167.195s] driver info ControlConnection: Getting first connection
-[+167.197s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+159.387s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+161.388s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+161.388s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+161.388s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+161.389s] driver info ControlConnection: Getting first connection
+[+161.390s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -859,12 +840,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+167.197s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+169.197s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+169.198s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+169.198s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+169.198s] driver info ControlConnection: Getting first connection
-[+169.199s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+161.390s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+163.390s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+163.391s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+163.391s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+163.391s] driver info ControlConnection: Getting first connection
+[+163.392s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -872,12 +853,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+169.199s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+171.198s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+171.199s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+171.200s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+171.200s] driver info ControlConnection: Getting first connection
-[+171.202s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+163.392s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+165.392s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+165.392s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+165.393s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+165.393s] driver info ControlConnection: Getting first connection
+[+165.394s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -885,12 +866,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+171.202s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+173.203s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+173.203s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+173.204s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+173.204s] driver info ControlConnection: Getting first connection
-[+173.205s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+165.394s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+167.393s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+167.394s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+167.394s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+167.394s] driver info ControlConnection: Getting first connection
+[+167.395s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -898,12 +879,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+173.206s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+175.206s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+175.206s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+175.206s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+175.206s] driver info ControlConnection: Getting first connection
-[+175.207s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+167.395s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+169.394s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+169.395s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+169.396s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+169.396s] driver info ControlConnection: Getting first connection
+[+169.399s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -911,12 +892,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+175.207s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+177.207s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+177.208s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+177.208s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+177.208s] driver info ControlConnection: Getting first connection
-[+177.211s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+169.400s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+171.400s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+171.401s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+171.401s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+171.402s] driver info ControlConnection: Getting first connection
+[+171.403s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -924,12 +905,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+177.211s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+179.211s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+179.212s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+179.212s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+179.212s] driver info ControlConnection: Getting first connection
-[+179.213s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+171.404s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+173.404s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+173.404s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+173.404s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+173.405s] driver info ControlConnection: Getting first connection
+[+173.405s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -937,12 +918,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+179.213s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+181.213s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+181.214s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+181.215s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+181.215s] driver info ControlConnection: Getting first connection
-[+181.217s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+173.406s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+175.406s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+175.406s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+175.406s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+175.407s] driver info ControlConnection: Getting first connection
+[+175.407s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -950,12 +931,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+181.218s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+183.218s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+183.218s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+183.218s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+183.218s] driver info ControlConnection: Getting first connection
-[+183.219s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+175.407s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+177.408s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+177.408s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+177.408s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+177.408s] driver info ControlConnection: Getting first connection
+[+177.409s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -963,12 +944,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+183.219s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+185.219s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+185.219s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+185.219s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+185.220s] driver info ControlConnection: Getting first connection
-[+185.221s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+177.409s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+179.409s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+179.410s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+179.410s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+179.410s] driver info ControlConnection: Getting first connection
+[+179.411s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -976,12 +957,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+185.221s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+187.221s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+187.221s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+187.221s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+187.221s] driver info ControlConnection: Getting first connection
-[+187.222s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+179.411s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+181.412s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+181.413s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+181.413s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+181.414s] driver info ControlConnection: Getting first connection
+[+181.416s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -989,12 +970,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+187.222s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+189.222s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+189.223s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+189.223s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+189.223s] driver info ControlConnection: Getting first connection
-[+189.224s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+181.416s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+183.417s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+183.418s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+183.418s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+183.418s] driver info ControlConnection: Getting first connection
+[+183.421s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -1002,12 +983,12 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+189.224s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+191.223s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+191.224s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+191.224s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+191.224s] driver info ControlConnection: Getting first connection
-[+191.227s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+[+183.422s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+185.421s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+185.422s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+185.423s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+185.423s] driver info ControlConnection: Getting first connection
+[+185.425s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
   errno: -111,
   code: 'ECONNREFUSED',
@@ -1015,32 +996,34 @@ Stopping cassandra1
   address: '127.0.1.1',
   port: 9042
 }. See innerErrors.
-[+191.227s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+193.015s] --- cycle 3: database down
-[+193.016s]     client.hosts: Host#1 127.0.1.1:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
-[+193.016s]     ControlConnection host=null connection=null
-[+193.016s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
-[+193.016s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=0 failed=34 (last: NoHostAvailableError: All host(s) tried for query failed.)
-[+193.016s]     connection event handlers (nodeTopologyChange) on CC connection=null
-[+193.016s]     ControlConnection reconnect attempts in 15001 ms: 7 => ~0.9 concurrent reconnect loop(s) (expected: 1)
-[+193.016s] ================ cycle 3/3: starting Cassandra
+[+185.425s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+187.251s] --- cycle 3: database down
+[+187.251s]     client.hosts: Host#1 127.0.1.1:9042 up=false connections=0 reconnectScheduled=true poolClosing=false
+[+187.251s]     ControlConnection host=null connection=null
+[+187.251s]     listeners: 'socketClose' on CC connection=null, 'down' on CC host=null
+[+187.252s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=1 failed=33 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+187.252s]     connection event handlers (nodeTopologyChange) on CC connection=null
+[+187.252s]     ControlConnection reconnect attempts in 15002 ms: 7 => ~0.9 concurrent reconnect loop(s) (expected: 1)
+[+187.252s] ================ cycle 3/3: starting Cassandra
 Starting cassandra1 at 127.0.1.1
-[+193.227s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+193.228s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+193.229s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+193.229s] driver info ControlConnection: Getting first connection
-[+194.246s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
-    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
-  errno: -104,
-  code: 'ECONNRESET',
-  syscall: 'read'
+[+187.426s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+187.426s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+187.426s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+187.426s] driver info ControlConnection: Getting first connection
+[+187.427s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: connect ECONNREFUSED 127.0.1.1:9042
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.1.1',
+  port: 9042
 }. See innerErrors.
-[+194.247s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+196.247s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+196.248s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+196.248s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+196.248s] driver info ControlConnection: Getting first connection
-[+196.250s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+187.427s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+189.428s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+189.429s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+189.431s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+189.431s] driver info ControlConnection: Getting first connection
+[+189.435s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1048,12 +1031,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+196.251s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+198.251s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+198.251s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+198.251s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+198.251s] driver info ControlConnection: Getting first connection
-[+198.254s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+189.436s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+191.436s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+191.437s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+191.438s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+191.438s] driver info ControlConnection: Getting first connection
+[+191.442s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1061,12 +1044,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+198.254s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+200.259s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+200.261s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+200.261s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+200.261s] driver info ControlConnection: Getting first connection
-[+200.270s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+191.443s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+193.445s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+193.445s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+193.446s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+193.446s] driver info ControlConnection: Getting first connection
+[+193.451s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1074,12 +1057,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+200.270s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+202.290s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+202.291s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+202.295s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+202.295s] driver info ControlConnection: Getting first connection
-[+202.309s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+193.454s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+195.454s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+195.455s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+195.456s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+195.456s] driver info ControlConnection: Getting first connection
+[+195.463s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1087,23 +1070,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+202.310s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+204.310s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+204.311s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+204.311s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+204.312s] driver info ControlConnection: Getting first connection
-[+204.320s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: Error: read ECONNRESET
-    at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
-  errno: -104,
-  code: 'ECONNRESET',
-  syscall: 'read'
-}. See innerErrors.
-[+204.321s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+206.323s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+206.323s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+206.323s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+206.324s] driver info ControlConnection: Getting first connection
-[+206.325s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+195.464s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+197.465s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+197.465s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+197.466s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+197.466s] driver info ControlConnection: Getting first connection
+[+197.469s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1111,12 +1083,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+206.326s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+208.325s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+208.326s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+208.327s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+208.327s] driver info ControlConnection: Getting first connection
-[+208.334s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+197.469s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+199.469s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+199.470s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+199.470s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+199.470s] driver info ControlConnection: Getting first connection
+[+199.473s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1124,12 +1096,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+208.334s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+210.335s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+210.336s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+210.336s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+210.336s] driver info ControlConnection: Getting first connection
-[+210.343s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+199.474s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+201.474s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+201.475s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+201.476s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+201.476s] driver info ControlConnection: Getting first connection
+[+201.482s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1137,12 +1109,12 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+210.343s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+212.344s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+212.344s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+212.344s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+212.344s] driver info ControlConnection: Getting first connection
-[+212.347s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
+[+201.482s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+203.483s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+203.483s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+203.484s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+203.484s] driver info ControlConnection: Getting first connection
+[+203.487s] driver error ControlConnection: ControlConnection failed to acquire a connection | All host(s) tried for query failed. First host tried, 127.0.1.1:9042: DriverError: Socket was closed
     at Connection.clearAndInvokePending (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:362:17)
     at Socket.<anonymous> (/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver/lib/connection.js:148:14)
     at Socket.emit (node:events:509:28)
@@ -1150,54 +1122,53 @@ Starting cassandra1 at 127.0.1.1
   info: 'Cassandra Driver Error',
   isSocketError: true
 }. See innerErrors.
-[+212.347s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
-[+214.348s] driver info ControlConnection: Trying to acquire a connection to a new host
-[+214.348s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
-[+214.349s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
-[+214.349s] driver info ControlConnection: Getting first connection
-[+214.453s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
-[+214.473s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
-[+214.507s] driver info ControlConnection: Refreshing local and peers info
-[+214.598s] driver info ControlConnection: Reusing host 127.0.1.1:9042
-[+214.599s] driver info ControlConnection: Local info retrieved
-[+214.635s] driver info ControlConnection: Peers info retrieved
-[+214.658s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
-[+214.662s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
-[+214.663s] ControlConnection recovered through _initializeConnection() (fallback recovery #3)
-[+214.663s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042 and up to date
-[+216.085s] driver info Host: Setting host 127.0.1.1:9042 as UP
-[+216.085s] event hostUp Host#1 127.0.1.1:9042
+[+203.487s] driver warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
+[+205.487s] driver info ControlConnection: Trying to acquire a connection to a new host
+[+205.488s] driver info ControlConnection: ControlConnection could not reconnect using existing connections.  Refreshing contact points and retrying
+[+205.489s] driver info ControlConnection: Refreshed contact points: 127.0.1.1:9042
+[+205.489s] driver info ControlConnection: Getting first connection
+[+205.610s] driver info ControlConnection: ControlConnection using protocol version 0x4, connected to 127.0.1.1:9042
+[+205.669s] driver info ControlConnection: Refreshing local and peers info
+[+205.728s] driver info ControlConnection: Reusing host 127.0.1.1:9042
+[+205.728s] driver info ControlConnection: Local info retrieved
+[+205.742s] driver info ControlConnection: Peers info retrieved
+[+205.746s] driver info Host: Re-preparing all queries on host 127.0.1.1:9042 before setting it as UP
+[+205.746s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042
+[+205.746s] ControlConnection recovered through _initializeConnection() (fallback recovery #3)
+[+205.746s] driver info ControlConnection: ControlConnection connected to 127.0.1.1:9042 and up to date
+[+206.715s] driver info Host: Setting host 127.0.1.1:9042 as UP
+[+206.715s] event hostUp Host#1 127.0.1.1:9042
 cassandra1 is ready at 127.0.1.1:9042
-[+236.320s] --- cycle 3: database up again (+20000 ms)
-[+236.321s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=2 reconnectScheduled=false poolClosing=false
-[+236.321s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
-[+236.321s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
-[+236.321s]     open TCP sockets to :127.0.1.1:9042 = 2; queries ok=20 failed=23 (last: NoHostAvailableError: All host(s) tried for query failed.)
-[+236.321s]     connection event handlers (nodeTopologyChange) on CC connection=1
-[+236.321s] ================ client.shutdown()
-[+236.321s] driver info Client: Shutting down
-[+239.327s] --- after client.shutdown()
-[+239.328s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=0 reconnectScheduled=false poolClosing=true
-[+239.328s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
-[+239.328s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
-[+239.328s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=0 failed=0
-[+239.328s]     connection event handlers (nodeTopologyChange) on CC connection=1
-[+239.328s]     process.getActiveResourcesInfo(): []
+[+229.634s] --- cycle 3: database up again (+20000 ms)
+[+229.634s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+229.634s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
+[+229.634s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
+[+229.634s]     open TCP sockets to :127.0.1.1:9042 = 1; queries ok=23 failed=20 (last: NoHostAvailableError: All host(s) tried for query failed.)
+[+229.635s]     connection event handlers (nodeTopologyChange) on CC connection=1
+[+229.635s] ================ client.shutdown()
+[+229.635s] driver info Client: Shutting down
+[+232.640s] --- after client.shutdown()
+[+232.641s]     client.hosts: Host#1 127.0.1.1:9042 up=true connections=0 reconnectScheduled=false poolClosing=true
+[+232.641s]     ControlConnection host=Host#1 connection=127.0.1.1:9042
+[+232.641s]     listeners: 'socketClose' on CC connection=2, 'down' on CC host=2
+[+232.641s]     open TCP sockets to :127.0.1.1:9042 = 0; queries ok=0 failed=0
+[+232.641s]     connection event handlers (nodeTopologyChange) on CC connection=1
+[+232.641s]     process.getActiveResourcesInfo(): ["TTYWrap","TTYWrap"]
 
 SUMMARY, patched driver (baseline socketClose listeners=2, down listeners=2, event handlers=1)
 ┌─────────┬───────┬───────┬──────────────────┬────────────────────┬──────────────┬──────────────┬─────────────┬──────┬───────────────┬─────────┬────────────┐
 │ (index) │ cycle │ loops │ fallbackAttempts │ fallbackRecoveries │ hostReplaced │ aliveOrphans │ socketClose │ down │ eventHandlers │ sockets │ recoveryMs │
 ├─────────┼───────┼───────┼──────────────────┼────────────────────┼──────────────┼──────────────┼─────────────┼──────┼───────────────┼─────────┼────────────┤
-│ 0       │ 1     │ 1.1   │ 28               │ 1                  │ false        │ 0            │ 2           │ 2    │ 1             │ 2       │ 6          │
-│ 1       │ 2     │ 0.9   │ 28               │ 1                  │ false        │ 0            │ 2           │ 2    │ 1             │ 2       │ 26         │
-│ 2       │ 3     │ 0.9   │ 28               │ 1                  │ false        │ 0            │ 2           │ 2    │ 1             │ 2       │ 12         │
+│ 0       │ 1     │ 0.9   │ 27               │ 1                  │ false        │ 0            │ 2           │ 2    │ 1             │ 2       │ 1005       │
+│ 1       │ 2     │ 0.9   │ 27               │ 1                  │ false        │ 0            │ 2           │ 2    │ 1             │ 2       │ 2017       │
+│ 2       │ 3     │ 0.9   │ 27               │ 1                  │ false        │ 0            │ 2           │ 2    │ 1             │ 1       │ 6          │
 └─────────┴───────┴───────┴──────────────────┴────────────────────┴──────────────┴──────────────┴─────────────┴──────┴───────────────┴─────────┴────────────┘
-not seen    Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)
-not seen    client.shutdown() leaves sockets/pools of replaced Hosts open
-not seen    ControlConnection health listeners registered more than once
-not seen    ControlConnection connection event handlers (topology/status/schema) registered more than once
-not seen    More than one concurrent ControlConnection reconnect loop
-not seen    ControlConnection._refresh() rejected (error discarded or unhandled)
+not seen    A: Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)
+not seen    A: client.shutdown() leaves sockets/pools of replaced Hosts open
+not seen    B: ControlConnection health listeners registered more than once
+not seen    B2: ControlConnection connection event handlers (topology/status/schema) registered more than once
+not seen    B: More than one concurrent ControlConnection reconnect loop
+not seen    C: ControlConnection._refresh() rejected (error discarded or unhandled)
 not seen    Client did not recover within 120 s after Cassandra restarted
-not seen    ControlConnection has no connection and no reconnect scheduled after recovery (defect C signature)
-[+239.344s] results: /home/user1/VSCodeProjects/cassandra-test/results/results-patched.md (+ results-patched.json), log: /home/user1/VSCodeProjects/cassandra-test/results/results-patched.console-output.log
+not seen    C: ControlConnection has no connection and no reconnect scheduled after recovery
+[+232.659s] results: /home/user1/VSCodeProjects/cassandra-test/results/results-patched.md (+ results-patched.json), log: /home/user1/VSCodeProjects/cassandra-test/results/results-patched.console-output.log

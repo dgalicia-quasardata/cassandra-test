@@ -9,8 +9,6 @@ cassandra-driver 4.10.0: reconnecting after an all-hosts-down outage leaks Host 
 2. Capture output (logs, counters, summary) for an upstream bug report to `apache/cassandra-nodejs-driver`.
 3. Check whether the fixes in `patches/` hold (`npm run test:patched`).
 
-`ISSUE.yugabyte.md` describes the earlier version of this test, which used YugabyteDB.
-
 ## Environment
 
 | Item | Value |
@@ -39,66 +37,66 @@ error ControlConnection: ControlConnection failed to acquire a connection NoHost
 warning ControlConnection: ControlConnection could not reconnect, scheduling reconnection in 2000ms
 ```
 
-The test reproduces defects on that path. It has **not** reproduced "never reconnects" with the stock driver: queries
-recovered in every stock cycle.
+The test reproduces defects on that path.
 
 ## Results
 
-Both runs used the defaults (3 cycles, 15 s outage, 500 prepared statements) on 2026-12-28.
+Both runs used the defaults (3 cycles, 15 s outage, 500 prepared statements) on 2026-12-28, local time. The reports show
+UTC, which was already 2026-12-29.
 
 | Check | Defect | Stock | Patched |
 |---|---|---|---|
-| Host object replaced on reconnect; old Host pool not shut down | A | **REPRODUCED** | not seen |
-| `client.shutdown()` leaves sockets/pools of replaced Hosts open | A | **REPRODUCED** | not seen |
-| Health listeners registered more than once | B | **REPRODUCED** | not seen |
-| Connection event handlers registered more than once | B2 | **REPRODUCED** | not seen |
-| More than one concurrent reconnect loop | B | **REPRODUCED** | not seen |
+| Host object replaced on reconnect; old Host pool not shut down | A | **Reproduced** | not seen |
+| `client.shutdown()` leaves sockets/pools of replaced Hosts open | A | **Reproduced** | not seen |
+| Health listeners registered more than once | B | **Reproduced** | not seen |
+| Connection event handlers registered more than once | B2 | **Reproduced** | not seen |
+| More than one concurrent reconnect loop | B | **Reproduced** | not seen |
 | `_refresh()` rejected | C | not seen | not seen |
 | Client did not recover within 120 s | - | not seen | not seen |
 | No connection and no reconnect scheduled after recovery | C | not seen | not seen |
-| Process does not exit by itself after `client.shutdown()` | A, F | **REPRODUCED** | not seen |
+| Process does not exit by itself after `client.shutdown()` | A, F | **Reproduced** | not seen |
 | Exit code | | `1` | `0` |
 
-The patched run used all five patches. Each cycle had one fallback recovery, and the client recovered every time (after 6,
-26 and 12 ms). No sockets or timers were left after `client.shutdown()`.
+The patched run used all five patches. Each cycle had one fallback recovery, and the client recovered every time (after
+1005, 2017 and 6 ms). No sockets or timers were left after `client.shutdown()`.
 
 ### Stock driver, per cycle
 
 | Cycle | Reconnect loops | Fallback attempts | Fallback recoveries | Alive replaced Hosts | 'socketClose' listeners | 'down' listeners | Event handlers | Open sockets | Recovered after |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | baseline | - | - | - | 0 | 2 | 2 | 1 | 1 | - |
-| 1 | 0.9 | 15 | 1 | 1 | 3 | 3 | 2 | 2 | 8012 ms |
-| 2 | 1.9 | 29 | 1 | 2 | 4 | 4 | 3 | 3 | 11 ms |
-| 3 | 2.8 | 45 | 3 | 3 | 9 | 7 | 6 | 6 | 9010 ms |
-| after `client.shutdown()` | - | - | - | 3 | 9 | 7 | 6 | 5 | - |
+| 1 | 0.9 | 15 | 1 | 1 | 3 | 3 | 2 | 2 | 12018 ms |
+| 2 | 1.9 | 30 | 2 | 2 | 6 | 5 | 4 | 4 | 13020 ms |
+| 3 | 3.7 | 60 | 4 | 3 | 12 | 9 | 8 | 7 | 13035 ms |
+| after `client.shutdown()` | - | - | - | 3 | 12 | 9 | 8 | 6 | - |
 
-Each outage had about one more reconnect loop than the one before it.
+The number of reconnect loops about doubled with each outage.
 
 ### Log excerpts (stock driver)
 
 Defect A, the Host is replaced and its pool stays open:
 
 ```
-[+68.640s] event hostRemove Host#1 127.0.1.1:9042 -> replaced by Host#2; old Host pool closing=false
-[+68.641s] event hostAdd Host#2 127.0.1.1:9042
-[+68.651s] ControlConnection recovered through _initializeConnection() (fallback recovery #1)
-[+89.603s]     replaced    : Host#1 127.0.1.1:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+68.318s] event hostRemove Host#1 127.0.1.1:9042 -> replaced by Host#2; old Host pool closing=false
+[+68.318s] event hostAdd Host#2 127.0.1.1:9042
+[+68.336s] ControlConnection recovered through _initializeConnection() (fallback recovery #1)
+[+88.768s]     replaced    : Host#1 127.0.1.1:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
 ```
 
 Defect A, after `client.shutdown()`:
 
 ```
-[+254.916s]     replaced    : Host#1 127.0.1.1:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
-[+254.916s]     open TCP sockets to :127.0.1.1:9042 = 5; queries ok=0 failed=0
-[+264.933s] !! process still alive 10 s after client.shutdown(); active resources: ["TCPSocketWrap", ...
+[+262.598s]     replaced    : Host#1 127.0.1.1:9042 up=true connections=1 reconnectScheduled=false poolClosing=false
+[+262.598s]     open TCP sockets to :127.0.1.1:9042 = 6; queries ok=0 failed=0
+[+272.610s] !! process still alive 10 s after client.shutdown(); active resources: ["TTYWrap","TTYWrap","TCPSocketWrap", ...
 ```
 
 Defects B and B2, listeners after cycle 3 and loops during its outage:
 
 ```
-[+200.081s]     ControlConnection reconnect attempts in 15001 ms: 21 => ~2.8 concurrent reconnect loop(s) (expected: 1)
-[+251.912s]     listeners: 'socketClose' on CC connection=9, 'down' on CC host=7
-[+251.912s]     connection event handlers (nodeTopologyChange) on CC connection=6
+[+208.074s]     ControlConnection reconnect attempts in 15002 ms: 28 => ~3.7 concurrent reconnect loop(s) (expected: 1)
+[+259.594s]     listeners: 'socketClose' on CC connection=12, 'down' on CC host=9
+[+259.594s]     connection event handlers (nodeTopologyChange) on CC connection=8
 ```
 
 ## Client options
@@ -193,7 +191,7 @@ defects timing dependent.
   `0001`-`0004`, it was the only remaining problem: two timers and no sockets were left, and the test exited with `1`.
 - Patch `0005` fixes it by calling `clearAndInvokePending()` in the `close` handler when the connection was not
   `connected`. Connection attempts that the server closes during startup now also fail at once, so more attempts fit in
-  the same time (28 fallback attempts per cycle instead of 14 or 15).
+  the same time (27 fallback attempts per cycle instead of 14 or 15).
 
 ## Expected behavior
 
@@ -224,7 +222,7 @@ npm run db:stop
 - `setup-patched-driver` clones the driver at tag `v4.10.0` into `vendor/cassandra-nodejs-driver` and applies `patches/`.
   The npm script passes `--force`, which deletes an existing clone.
 
-The stock run above took 265 s. The results are written to `results/`:
+The stock run above took 273 s and the patched run 233 s. The results are written to `results/`:
 
 | File | Content |
 |---|---|
@@ -270,15 +268,23 @@ only by `LIMIT`.
 
 ### config.json
 
+Top-level parameters:
+
+| Parameter | Description |
+|---|---|
+| `docker_image` | Image for all servers. Optional, default `arm64v8/cassandra:5.0`. On x86-64 use `cassandra:5.0`. |
+| `servers` | List of servers. The first one is the seed. |
+
+Parameters of each server in `servers`:
+
 | Parameter | Description |
 |---|---|
 | `docker_container` | Container name. Must be different for each server. |
 | `advertise_address` | Host IP on which port 9042 is published. Must be different for each server. |
 | `base_dir` | Data directory, mounted at `/var/lib/cassandra` |
-| `image` | Optional, default `arm64v8/cassandra:5.0`. On x86-64 use `cassandra:5.0`. |
 | `max_heap_size` | Optional, default `2G` |
 
-`image` and `max_heap_size` only take effect when the container is created. The port is always 9042.
+`docker_image` and `max_heap_size` only take effect when the container is created. The port is always 9042.
 
 ## How the values are measured
 
@@ -359,9 +365,9 @@ stayed DOWN and every query failed, although the control connection had recovere
 The patch now calls `host._onNewConnectionOpen()`, which prepares the statements again and marks the Host UP, as for any
 newly opened connection.
 
-In all three cycles of the patched run, the pool also opened its own connection, so that run does not prove the fix by
-itself. A separate test, done before patch `0005` was added, made the control connection recover first, with one restart
-per version:
+In cycles 1 and 2 of the patched run, the pool also opened its own connection, so those cycles do not prove the fix. In
+cycle 3 the control connection's own connection was the only one in the pool, and the Host still came UP. A separate
+test, done before patch `0005` was added, made the control connection recover first, with one restart per version:
 
 | Patch 0001 | Host after the restart | Queries |
 |---|---|---|
@@ -371,8 +377,6 @@ per version:
 ## Limitations
 
 - The defects depend on timing, so the numbers differ between runs.
-- The stock run used a container created by `start-cassandra.sh`, and the patched run one created by `npm run db:start`,
-  which has slightly different network settings (its own Docker network).
 - Only a single node was tested. `test.ts` reads `config.json` only. `config.cluster.json` lists three nodes, but all
   three have the same `docker_container` name, which must be fixed before it can be used.
 - Defects D and E are not covered by the test.

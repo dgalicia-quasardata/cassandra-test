@@ -313,12 +313,42 @@ One commit per fix on top of `v4.10.0`. Patches `0001`-`0004` change `lib/contro
 | `0004` | D | Close the connection when the setup in `_initializeConnection()` fails |
 | `0005` | F | Clear the heartbeat timer and fail the pending request when the socket closes during startup |
 
-With all five patches, the driver's full unit suite passes (1348 tests, 6 pending), compared with 1347 passing and 6
+With all five patches, the driver's full unit suite passes (1353 tests, 1 pending), compared with 1352 passing and 1
 pending on `v4.10.0`. The extra test is the one added by `0005`; it fails without the fix. Patches `0001`-`0004` have no
 unit tests of their own yet.
 
 To change a fix, commit it in `vendor/cassandra-nodejs-driver`, delete the old files in `patches/`, and run
-`git format-patch v4.10.0 -o ../../patches` from that directory.
+`git format-patch v4.10.0 -o ../../patches` from that directory. Then run the unit tests again.
+
+### Unit testing the patches
+
+`npm run test:unit` applies patches to a clean checkout of the driver and runs the driver's own unit tests. It needs
+`git` and network access, but not Docker or a running Cassandra.
+
+```
+npm run test:unit                                  # all of patches/*.patch, as a set
+npm run test:unit -- patches/0005-*.patch          # one patch
+npm run test:unit -- patches/0001-*.patch /tmp/new-fix.patch
+```
+
+- The patches are applied together, in the order given, and the tests run once. The default order is by file name. A
+  patch that builds on an earlier one needs that one listed before it.
+- `git format-patch` files and plain diffs both work. Paths are relative to the directory where you run the command.
+- The checkout is in `node_modules/.cache/driver-unit-tests` and is reset on every run. `vendor/` is not used, so commits
+  made there are only tested after they are exported to `patches/`.
+- The exit code is `0` if all tests pass. It is not `0` if a patch file is missing, a patch does not apply, or a test
+  fails.
+- The driver's suite checks license headers, so a patch that adds a source file without the Apache header fails.
+
+Pending tests are tests that were skipped. One is always skipped, because the type of a UDT vector cannot be guessed. Five
+more need the native `kerberos` module. The script downloads a prebuilt binary, or compiles it if there is none, which
+needs `make`, Python, a C++ compiler and the Kerberos headers (`libkrb5-dev` on Debian and Ubuntu). If neither works, it
+prints a warning and those five are skipped too (1348 passing, 6 pending with all patches).
+
+| Variable | Default | Description |
+|---|---|---|
+| `DRIVER_REF` | `v4.10.0` | Tag or branch of the driver to test against |
+| `DRIVER_REPO_URL` | the Apache repository on GitHub | Repository to fetch the driver from |
 
 ### Fixed problem in patch 0001
 

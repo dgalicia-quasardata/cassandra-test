@@ -125,7 +125,7 @@ servers, at most 3), the table `test.kv` and one row.
 | Health listeners | `down` / `ignore` on the control Host and `socketClose` on the control connection. They start `_refresh()`. |
 | Reconnect loop | `_refresh()` and its retry timer, which restore the control connection. |
 | Normal path | `_borrowAConnection()` reuses a connection from an UP Host. |
-| Fallback path (NODEJS-632) | Used when no Host is UP: the driver resolves the contact points again and calls `_initializeConnection()`, which was written for the first connect. |
+| Fallback path | Added in driver 4.6.3 by NODEJS-632 ("Re-resolve contact points on reconnect when all nodes are unavailable"). Used when no Host is UP: the driver resolves the contact points again and calls `_initializeConnection()`, which was written for the first connect. |
 | Fallback recovery | A successful `_initializeConnection()` after the first connect. |
 | Replaced Host | A Host that is no longer in `client.hosts` because a new Host was created for the same address. |
 

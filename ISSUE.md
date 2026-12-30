@@ -320,8 +320,7 @@ One commit per fix on top of `v4.10.0`. Patches `0001`-`0004` change `lib/contro
 | `0005` | F | Clear the heartbeat timer and fail the pending request when the socket closes during startup |
 
 With all five patches, the driver's full unit suite passes (1353 tests, 1 pending), compared with 1352 passing and 1
-pending on `v4.10.0`. The extra test is the one added by `0005`; it fails without the fix. Patches `0001`-`0004` have no
-unit tests of their own yet.
+pending on `v4.10.0`. The extra test is the one added by `0005`; it fails without the fix. Patches `0001`-`0004` have no unit tests yet. Unit tests for `0001` and `0002` are implemented at a related project here: https://github.com/dgalicia-quasardata/cassandra-nodejs-driver/commit/7768ee4c1d3a66ea1fe56b072c1a405d1bfa926d
 
 To change a fix, commit it in `vendor/cassandra-nodejs-driver`, delete the old files in `patches/`, and run
 `git format-patch v4.10.0 -o ../../patches` from that directory. Then run the unit tests again.
@@ -373,6 +372,21 @@ test, done before patch `0005` was added, made the control connection recover fi
 |---|---|---|
 | First version | DOWN for the whole 75 s | all failed |
 | Current version | UP | 100 of 100 succeeded |
+
+## Results for just testing patches 0001 and 0002
+
+Results for just testing patches 0001 and 0002 are shown in `results-patches-0001-0002-only` folder.
+
+The files were obtained from the `results` folder after removing patches `0003-5` from the `patches` folder and running the following commands:
+
+```
+npm install
+npm run db:start
+npm run test:stock
+npm run setup-patched-driver
+npm run test:patched
+npm run db:stop
+```
 
 ## Limitations
 

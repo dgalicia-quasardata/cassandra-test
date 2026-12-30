@@ -1,0 +1,131 @@
+{
+  "variant": "patched",
+  "driver": {
+    "variant": "patched",
+    "dir": "/home/user1/VSCodeProjects/cassandra-test/vendor/cassandra-nodejs-driver",
+    "version": "4.10.0",
+    "gitDescribe": "v4.10.0-2-g5051cf5",
+    "gitCommits": [
+      "5051cf5 ControlConnection: register health listeners and connection events once per reconnection",
+      "985900e ControlConnection: reuse the existing Host when reconnecting through _initializeConnection"
+    ]
+  },
+  "startedAt": "2026-12-30T02:54:04.376Z",
+  "durationS": 263.1,
+  "status": "fix does NOT hold: 1 of 9 issues still reproduce",
+  "exitCode": 1,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "A: Host object replaced on reconnect; old Host pool not shut down (keeps reconnecting/connected)",
+      "hit": false
+    },
+    {
+      "name": "A: client.shutdown() leaves sockets/pools of replaced Hosts open",
+      "hit": false
+    },
+    {
+      "name": "B: ControlConnection health listeners registered more than once",
+      "hit": false
+    },
+    {
+      "name": "B2: ControlConnection connection event handlers (topology/status/schema) registered more than once",
+      "hit": false
+    },
+    {
+      "name": "B: More than one concurrent ControlConnection reconnect loop",
+      "hit": false
+    },
+    {
+      "name": "C: ControlConnection._refresh() rejected (error discarded or unhandled)",
+      "hit": false
+    },
+    {
+      "name": "Client did not recover within 120 s after Cassandra restarted",
+      "hit": false
+    },
+    {
+      "name": "C: ControlConnection has no connection and no reconnect scheduled after recovery",
+      "hit": false
+    },
+    {
+      "name": "A, F: Process does not exit by itself after client.shutdown() (still alive after 10 s)",
+      "hit": true
+    }
+  ],
+  "notes": [],
+  "fallbackRecoveries": 3,
+  "stillAlive": true,
+  "cycles": [
+    {
+      "cycle": 1,
+      "reconnectLoops": 0.9,
+      "fallbackAttempts": 14,
+      "fallbackRecoveries": 1,
+      "hostReplaced": false,
+      "socketCloseListeners": 2,
+      "downListeners": 2,
+      "eventListeners": 1,
+      "aliveOrphans": 0,
+      "sockets": 1,
+      "logLine": 217,
+      "queriesRecovered": true,
+      "recoveryMs": 11022,
+      "downLogLine": 168,
+      "controlConnectionLost": false
+    },
+    {
+      "cycle": 2,
+      "reconnectLoops": 0.9,
+      "fallbackAttempts": 15,
+      "fallbackRecoveries": 1,
+      "hostReplaced": false,
+      "socketCloseListeners": 2,
+      "downListeners": 2,
+      "eventListeners": 1,
+      "aliveOrphans": 0,
+      "sockets": 2,
+      "logLine": 433,
+      "queriesRecovered": true,
+      "recoveryMs": 14023,
+      "downLogLine": 372,
+      "controlConnectionLost": false
+    },
+    {
+      "cycle": 3,
+      "reconnectLoops": 0.9,
+      "fallbackAttempts": 15,
+      "fallbackRecoveries": 1,
+      "hostReplaced": false,
+      "socketCloseListeners": 2,
+      "downListeners": 2,
+      "eventListeners": 1,
+      "aliveOrphans": 0,
+      "sockets": 1,
+      "logLine": 647,
+      "queriesRecovered": true,
+      "recoveryMs": 1020,
+      "downLogLine": 586,
+      "controlConnectionLost": false
+    }
+  ],
+  "baseline": {
+    "socketCloseListeners": 2,
+    "downListeners": 2,
+    "eventListeners": 1,
+    "aliveOrphans": 0,
+    "sockets": 1,
+    "logLine": 15
+  },
+  "after": {
+    "socketCloseListeners": 2,
+    "downListeners": 2,
+    "eventListeners": 1,
+    "aliveOrphans": 0,
+    "sockets": 0,
+    "logLine": 655
+  },
+  "refreshErrors": [],
+  "resultsFile": "results-patched.md",
+  "logFile": "results-patched.console-output.log"
+}
